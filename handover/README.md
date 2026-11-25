@@ -112,7 +112,7 @@ python3 -I scripts/handover.py stats --root <project> --task <task-id> --json
 python3 -I scripts/handover.py analysis --root <project> [--session <id>] [--context-window <n>] [--json]
 ```
 
-报告区分“request prefix（较精确）”“transcript blobs（可能含已压缩历史）”“config on disk（参考，可能重叠）”；`/context` 仍是官方口径。只读，不自动关闭 MCP server。
+报告区分“request prefix（较精确）”“transcript blobs（可能含已压缩历史）”“config on disk（参考，可能重叠）”；`/context` 仍是官方口径。只读，不自动关闭 MCP server。`--context-window` 默认 1,000,000；使用其他窗口（如 200k）或网关自定义 model ID 时显式传入实际窗口，否则百分比会失真。
 
 ## 术语
 
@@ -136,7 +136,7 @@ python3 -I scripts/handover.py analysis --root <project> [--session <id>] [--con
 
 ## 何时保存
 
-- 60% 是你个人的提醒点，不是强制阈值；没有固定 token 数字。
+- 你设定的上下文百分比只是个人提醒点，不是强制阈值；没有固定 token 数字，也没有官方的固定百分比拐点（注意力随上下文增长渐进退化）。
 - 阶段完成、测试通过、出现关键决策、任务阻塞/等待、准备 `/clear`/`/compact`/切换窗口/切换任务时，都可以保存。
 - 不要等到接近上限；那时模型可能已经“变钝”，总结质量会下降。
 - save 前先对旧记录跑 `check`：`changed` 时列出变化路径并对账，`unknown` 时说明原因，`stale` 时只读摘要/相关章节；不要把旧结论当当前事实。

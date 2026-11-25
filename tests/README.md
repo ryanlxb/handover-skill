@@ -56,3 +56,19 @@ These fixture tests do not cover:
 - archive/restore file moves and entry-link updates;
 - concurrent writers;
 - real permission modes.
+
+## Recall benchmark (optional, real model)
+
+`tests/recall/` measures how much seeded task knowledge survives a session
+transfer (handover vs `/compact` vs paste-summary). It executes the skill
+with real `claude -p` calls and is **not** run in CI.
+
+```text
+python3 -I tests/recall/test_recall_score.py    # deterministic scorer self-tests (CI runs these)
+python3 -I tests/recall/run_recall.py --dry-run # inspect plan, no model call
+python3 -I tests/recall/run_recall.py --arm handover --runs 1
+```
+
+See `tests/recall/README.md` for the rubric, arms, metrics, cost, and the
+before/after comparison protocol. This layer adds semantic-recall evidence
+that static checks and fixtures cannot provide; it does not replace them.

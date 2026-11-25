@@ -1,6 +1,6 @@
 # v1.2.0 Validation Report
 
-- Date (UTC): 2026-11-16T09:17:52+00:00
+- Date (UTC): 2026-11-25T09:54:39+00:00
 - Target: `handover`
 - Scope: structural/static checks only; no installation, no skill execution.
 
@@ -10,8 +10,8 @@
 |---|---:|---:|---|
 | CHECKLIST.md | 185 | 18878 | OK |
 | E2E_TEST_RESULTS.md | 375 | 30234 | OK |
-| FIXTURE_TEST_RESULTS.md | 108 | 9760 | OK |
-| README.md | 360 | 31727 | OK |
+| FIXTURE_TEST_RESULTS.md | 108 | 9756 | OK |
+| README.md | 360 | 31992 | OK |
 | SKILL.md | 115 | 11970 | OK |
 | SOURCES.md | 18 | 1901 | OK |
 | references/analysis.md | 75 | 3614 | OK |

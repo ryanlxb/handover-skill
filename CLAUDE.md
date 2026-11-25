@@ -10,7 +10,7 @@ A Claude Code skill package for cross-session task handover, plus a stdlib-only 
 - `handover/SKILL.md` is the model-facing protocol; `handover/README.md` is the human-facing usage and boundary document.
 - `handover/references/` holds the task template plus mode-specific details (`brief-load.md`, `save.md`, `archive-restore.md`, `data-model.md`, `fingerprint.md`, `token-hygiene.md`, `entry-template.md`). `SKILL.md` is the lightweight router; load only the mode reference you need.
 - `handover/scripts/handover.py` is an optional helper with `list`, `fingerprint`, `check`, `status-guard`, `ignore-check`, `task-lint`, `seal`, `goal-guard`, `stats`, and `analysis`.
-- `tests/` validates the package and helper; it does not execute the skill.
+- `tests/` validates the package and helper. The optional `tests/recall/` benchmark executes the skill with real model calls; it is not run in CI.
 - `handover/VALIDATION.md`, `FIXTURE_TEST_RESULTS.md`, and `E2E_TEST_RESULTS.md` are committed validation reports.
 - `handover/SHA256SUMS.txt` covers the skill package files.
 - `.github/workflows/ci.yml` runs the static validator and fixture tests on push and PR.
@@ -29,6 +29,16 @@ python3 -I tests/run_fixture_tests.py
 `validate_handover.py` checks required files, frontmatter keys, code-fence balance, local Markdown links, truncation markers, and Python syntax. It prints a Markdown report and exits non-zero on errors.
 
 `run_fixture_tests.py` runs 93 cases against `handover/scripts/handover.py` in temporary git and non-git projects. It prints a Markdown report and exits non-zero on failures. There is no single-case flag; run the full suite, or temporarily narrow the `tests` list in `tests/run_fixture_tests.py` when debugging one case.
+
+Optional recall benchmark (real model calls, not in CI):
+
+```text
+python3 -I tests/recall/test_recall_score.py
+python3 -I tests/recall/run_recall.py --dry-run
+python3 -I tests/recall/run_recall.py --arm handover --runs 1
+```
+
+See `tests/recall/README.md` for arms, metrics, cost, and the before/after protocol.
 
 ### Helper CLI
 
@@ -63,7 +73,7 @@ python3 -I tests/run_fixture_tests.py > handover/FIXTURE_TEST_RESULTS.md
 After regenerating the reports or changing any listed skill file:
 
 ```text
-(cd handover && shasum -a 256 CHECKLIST.md E2E_TEST_RESULTS.md FIXTURE_TEST_RESULTS.md README.md SKILL.md SOURCES.md references/analysis.md references/archive-restore.md references/brief-load.md references/data-model.md references/fingerprint.md references/save.md references/task-template.md references/token-hygiene.md scripts/handover.py VALIDATION.md > SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt)
+(cd handover && shasum -a 256 CHECKLIST.md E2E_TEST_RESULTS.md FIXTURE_TEST_RESULTS.md README.md SKILL.md SOURCES.md references/analysis.md references/archive-restore.md references/brief-load.md references/data-model.md references/entry-template.md references/fingerprint.md references/save.md references/task-template.md references/token-hygiene.md scripts/handover.py VALIDATION.md > SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt)
 ```
 
 `E2E_TEST_RESULTS.md` is manual; update it only after a real Claude Code run, and sanitize local paths/model names before committing.
@@ -150,6 +160,7 @@ Archive and restore treat the task markdown and its sidecar as one record group.
 - Static validator: structure, frontmatter, links, fences, Python syntax.
 - Fixture tests: helper semantics in temporary projects.
 - Claude Code E2E: real skill invocation, documented separately in `handover/E2E_TEST_RESULTS.md`.
+- Recall benchmark (`tests/recall/`): optional real-model key-fact recall across handover / compact / paste arms; scorer self-tests run in CI, model runs do not.
 
 These layers are not interchangeable; static checks do not prove runtime behavior.
 

@@ -1,6 +1,6 @@
 # v1.2.0 Fixture Test Results
 
-- Date (UTC): 2026-11-16T09:18:15+00:00
+- Date (UTC): 2026-11-25T09:54:38+00:00
 - Script: `handover/scripts/handover.py`
 - Scope: fixture-level script tests only; no Claude Code skill execution.
 - Cases: 93, passed: 93, failed: 0

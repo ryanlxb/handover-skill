@@ -115,11 +115,14 @@ Current results:
 | v1.2 entry-lint | PASS: 3 tasks / 3 linked; summary/long-line warnings surfaced |
 | v1.1.2 headless E2E (historical) | PASS: save → fresh load (read-only) → modify → load (`changed`) → save (`matched`); completed guard, legacy migration branch, archive/restore, list, brief, `--out` and `analysis` probes |
 | v1.1.2 focused acceptance (historical) | PASS: Python 3.9 static + 82/82 fixtures; non-git (`overall: partial`, `check: unknown`); helper-missing; archive/restore target conflicts; missing-sidecar archive; archive entry-update failure; brief/load budgets |
+| Recall benchmark (`tests/recall/`) | Harness + scorer self-tests (27/27); handover smoke, 3-arm×1 comparative, and long-context smoke executed (short/modest-occupancy recall saturates at 16/16; rubric validity fixed through v4); properly-scaled high-occupancy comparison not yet run |
 | Real business project, real 1.0.0 artifact, concurrency/real permission modes, full checklist | Not executed |
 
 `VALIDATION.md`, `FIXTURE_TEST_RESULTS.md`, and the v1.2 section of `E2E_TEST_RESULTS.md` are the current v1.2.0 records. `E2E_TEST_RESULTS.md` also preserves the v1.1.2 and v1.1.0-rc.1 records as history. Controlled fixture acceptance is not a real-project trial.
 
 `SHA256SUMS.txt` verifies file digests only; it does not prove logic, installation, permissions, or safety.
+
+`tests/recall/` is an optional real-model recall benchmark (handover vs `/compact` vs paste-summary). Its deterministic scorer self-tests run in CI; the model runs do not, and no recall results are claimed yet.
 
 ## Known limitations
 
