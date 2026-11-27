@@ -32,6 +32,25 @@ The final path must contain `.../skills/handover/SKILL.md`.
 
 For a trial, prefer a temporary project so you do not overwrite an existing skill. If a global and a project-level `handover` both exist, verify which copy Claude Code resolves; a stale global copy can shadow the project copy. Replace or remove the old copy before testing a new version.
 
+### Let an agent install it
+
+You can hand the copy step to a Claude Code agent. Give the agent this repository (clone, unzip, or just the `handover/` folder) and paste a prompt like this, filling in the source and target:
+
+```text
+Install the handover skill from <source: path to .../handover, or clone https://github.com/ryanlxb/handover-skill.git and use handover/>.
+
+Target: ~/.claude/skills/handover/ for all projects, or <project>/.claude/skills/handover/ for one project. Ask me if the target is ambiguous.
+
+1. Check the source contains SKILL.md, README.md, references/, scripts/handover.py, and SHA256SUMS.txt.
+2. If the target already exists, back it up first and tell me; never overwrite it silently. If a global and a project copy both exist afterwards, report both paths.
+3. Copy the whole handover/ folder so that <target>/SKILL.md exists. Do not create a nested <target>/handover/.
+4. From inside the target, run `shasum -a 256 -c SHA256SUMS.txt` (GNU: `sha256sum -c SHA256SUMS.txt`). Stop and report if any file fails.
+5. Do not modify the target project's files, .gitignore, or .handover/ data; do not commit or push anything.
+6. Report the resolved install path, any backup path, and the checksum result. Do not claim the skill works until `/handover list` has run in a new session.
+```
+
+The agent only performs the same mechanical copy described above plus the path and checksum checks; it does not replace a real invocation test.
+
 ## Usage
 
 ```text
